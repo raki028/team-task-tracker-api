@@ -1,0 +1,40 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Team Task Tracker API",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/auth/register": {
+      "post": {
+        "summary": "Register",
+        "requestBody": { "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Register" } } } },
+        "responses": { "200": { "description": "User created" } }
+      }
+    },
+    "/auth/login": {
+      "post": { "summary": "Login", "requestBody": { "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Login" } } } }, "responses": { "200": { "description": "Tokens" } } }
+    },
+    "/auth/refresh": { "post": { "summary": "Refresh token" } },
+    "/users": { "get": { "summary": "List users (ADMIN)" } },
+    "/projects": { "get": { "summary": "List projects" }, "post": { "summary": "Create project" } },
+    "/tasks": {
+      "get": { "summary": "List tasks" },
+      "post": { "summary": "Create task" }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Register": {
+        "type": "object",
+        "properties": { "email": { "type": "string" }, "password": { "type": "string" }, "name": { "type": "string" }, "organizationName": { "type": "string" } },
+        "required": ["email","password"]
+      },
+      "Login": { "type": "object", "properties": { "email": { "type": "string" }, "password": { "type": "string" } }, "required": ["email","password"] },
+      "Task": {
+        "type": "object",
+        "properties": { "id": { "type": "string" }, "title": { "type": "string" }, "description": { "type": "string" }, "priority": { "type": "string" }, "status": { "type": "string" }, "assigneeId": { "type": "string" }, "dueDate": { "type": "string", "format": "date-time" } }
+      }
+    }
+  }
+}
